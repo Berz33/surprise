@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+<title>Senin İçin Bir Sürpriz</title>
+<style>
+  body {
+    margin:0;
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+  }
+  .phone {
+    width: 360px;
+    max-width: 92vw;
+    height: 640px;
+    background:white;
+    border-radius:28px;
+    padding:28px;
+    box-shadow:0 18px 45px rgba(0,0,0,0.22);
+    overflow:hidden;
+    position:relative;
+    animation: pop 0.8s ease forwards;
+    opacity:0;
+    transform:scale(.7);
+  }
+  @keyframes pop {
+    to { opacity:1; transform:scale(1); }
+  }
+  h1 {
+    font-size:24px;
+    text-align:center;
+    margin-top:10px;
+  }
+  .heart {
+    font-size:48px;
+    text-align:center;
+    cursor:pointer;
+    animation: pulse 1.6s infinite;
+  }
+  @keyframes pulse {
+    0%{ transform:scale(1); }
+    50%{ transform:scale(1.25); }
+    100%{ transform:scale(1); }
+  }
+  button {
+    margin-top:25px;
+    width:100%;
+    padding:14px;
+    background:#ff4f80;
+    color:white;
+    border:none;
+    border-radius:16px;
+    font-size:17px;
+    cursor:pointer;
+    transition:0.25s;
+  }
+  button:hover {
+    transform:translateY(-4px);
+    box-shadow:0 12px 22px rgba(255,79,128,0.3);
+  }
+  #msg {
+    margin-top:22px;
+    font-size:18px;
+    color:#444;
+    text-align:center;
+    display:none;
+    animation: fade .6s forwards;
+  }
+  @keyframes fade { from{opacity:0;} to{opacity:1;} }
+
+  .sparkle {
+    position:absolute;
+    width:6px;
+    height:6px;
+    background:white;
+    border-radius:50%;
+    opacity:0;
+    animation: sparkle 1.6s infinite ease-in-out;
+  }
+  @keyframes sparkle {
+    0%{ opacity:0; transform:scale(.5); }
+    50%{ opacity:1; transform:scale(1.4); }
+    100%{ opacity:0; transform:scale(.5); }
+  }
+</style>
+</head>
+<body>
+  <div class="phone">
+    <h1>Uzay seni çok seviyor 💖</h1>
+    <div class="heart" onclick="showLove()">❤️</div>
+    <button onclick="reveal()">Tıkla ve gör ✨</button>
+    <p id="msg"></p>
+  </div>
+
+<script>
+  const messages = [
+    "Sen benim en güzel tesadüfümsün 💘",
+    "Seni düşündükçe içim ısınıyor ✨",
+    "Senden daha güzel bir kalp yok 💗",
+    "Gülüşün dünyanın en tatlı ışığı 🌙",
+    "Seni çok seviyorum, hep seveceğim 💞"
+  ];
+  let index = 0;
+
+  function reveal(){
+    const m = document.getElementById('msg');
+    m.innerText = messages[index];
+    m.style.display = 'block';
+    index = (index + 1) % messages.length;
+  }
+
+  function showLove(){
+    alert('Kalbim senin için atıyor 💖');
+  }
+
+  for(let i=0; i<18; i++){
+    const s = document.createElement('div');
+    s.className = 'sparkle';
+    s.style.left = Math.random()*100 + '%';
+    s.style.top = Math.random()*100 + '%';
+    s.style.animationDelay = (Math.random()*2)+'s';
+    document.body.appendChild(s);
+  }
+</script>
+</body>
+</html>
